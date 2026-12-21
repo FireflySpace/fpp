@@ -2206,98 +2206,176 @@ namespace M {
     FwPrmIdType _id{};
     Fw::ParamBuffer _paramBuffer;
     Fw::ParamValid _dbValid{};
-
-    _id = _baseId + PARAMID_PARAMU32;
-    _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
     {
-      Os::ScopeLock _lock(this->m_paramLock);
-      if (_dbValid == Fw::ParamValid::VALID) {
-        this->m_param_ParamU32_valid = Fw::ParamValid::VALID;
-        _stat = _paramBuffer.deserializeTo(this->m_ParamU32);
-        if (_stat != Fw::FW_SERIALIZE_OK) {
-          this->m_param_ParamU32_valid = Fw::ParamValid::INVALID;
+
+      _id = _baseId + PARAMID_PARAMU32;
+      _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
+      U32 _prevVal{};
+      Fw::ParamValid _prevValid{};
+      bool _changed = false;
+      {
+        Os::ScopeLock _lock(this->m_paramLock);
+        _prevVal = this->m_ParamU32;
+        _prevValid = this->m_param_ParamU32_valid;
+        if (_dbValid == Fw::ParamValid::VALID) {
+          this->m_param_ParamU32_valid = Fw::ParamValid::VALID;
+          _stat = _paramBuffer.deserializeTo(this->m_ParamU32);
+          if (_stat != Fw::FW_SERIALIZE_OK) {
+            this->m_param_ParamU32_valid = Fw::ParamValid::INVALID;
+          }
         }
+        _changed =
+          (_prevValid == Fw::ParamValid::UNINIT) ||
+          (this->m_param_ParamU32_valid != _prevValid) ||
+          (this->m_ParamU32 != _prevVal);
+      }
+      if (_changed) {
+        this->parameterLoaded(PARAMID_PARAMU32, this->m_param_ParamU32_valid);
       }
     }
-    this->parameterLoaded(PARAMID_PARAMU32, this->m_param_ParamU32_valid);
-
-    _id = _baseId + PARAMID_PARAMF64;
-    _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
     {
-      Os::ScopeLock _lock(this->m_paramLock);
-      if (_dbValid == Fw::ParamValid::VALID) {
-        this->m_param_ParamF64_valid = Fw::ParamValid::VALID;
-        _stat = _paramBuffer.deserializeTo(this->m_ParamF64);
-        if (_stat != Fw::FW_SERIALIZE_OK) {
-          this->m_param_ParamF64_valid = Fw::ParamValid::INVALID;
+
+      _id = _baseId + PARAMID_PARAMF64;
+      _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
+      F64 _prevVal{};
+      Fw::ParamValid _prevValid{};
+      bool _changed = false;
+      {
+        Os::ScopeLock _lock(this->m_paramLock);
+        _prevVal = this->m_ParamF64;
+        _prevValid = this->m_param_ParamF64_valid;
+        if (_dbValid == Fw::ParamValid::VALID) {
+          this->m_param_ParamF64_valid = Fw::ParamValid::VALID;
+          _stat = _paramBuffer.deserializeTo(this->m_ParamF64);
+          if (_stat != Fw::FW_SERIALIZE_OK) {
+            this->m_param_ParamF64_valid = Fw::ParamValid::INVALID;
+          }
         }
+        _changed =
+          (_prevValid == Fw::ParamValid::UNINIT) ||
+          (this->m_param_ParamF64_valid != _prevValid) ||
+          (this->m_ParamF64 != _prevVal);
+      }
+      if (_changed) {
+        this->parameterLoaded(PARAMID_PARAMF64, this->m_param_ParamF64_valid);
       }
     }
-    this->parameterLoaded(PARAMID_PARAMF64, this->m_param_ParamF64_valid);
-
-    _id = _baseId + PARAMID_PARAMSTRING;
-    _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
     {
-      Os::ScopeLock _lock(this->m_paramLock);
-      if (_dbValid == Fw::ParamValid::VALID) {
-        this->m_param_ParamString_valid = Fw::ParamValid::VALID;
-        _stat = _paramBuffer.deserializeTo(this->m_ParamString);
-        if (_stat != Fw::FW_SERIALIZE_OK) {
-          this->m_param_ParamString_valid = Fw::ParamValid::INVALID;
+
+      _id = _baseId + PARAMID_PARAMSTRING;
+      _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
+      Fw::ParamString _prevVal{};
+      Fw::ParamValid _prevValid{};
+      bool _changed = false;
+      {
+        Os::ScopeLock _lock(this->m_paramLock);
+        _prevVal = this->m_ParamString;
+        _prevValid = this->m_param_ParamString_valid;
+        if (_dbValid == Fw::ParamValid::VALID) {
+          this->m_param_ParamString_valid = Fw::ParamValid::VALID;
+          _stat = _paramBuffer.deserializeTo(this->m_ParamString);
+          if (_stat != Fw::FW_SERIALIZE_OK) {
+            this->m_param_ParamString_valid = Fw::ParamValid::INVALID;
+          }
         }
+        if (this->m_param_ParamString_valid == Fw::ParamValid::UNINIT) {
+          this->m_ParamString = Fw::String("default");
+          this->m_param_ParamString_valid = Fw::ParamValid::DEFAULT;
+        }
+        _changed =
+          (_prevValid == Fw::ParamValid::UNINIT) ||
+          (this->m_param_ParamString_valid != _prevValid) ||
+          (this->m_ParamString != _prevVal);
       }
-      if (this->m_param_ParamString_valid == Fw::ParamValid::UNINIT) {
-        this->m_ParamString = Fw::String("default");
-        this->m_param_ParamString_valid = Fw::ParamValid::DEFAULT;
+      if (_changed) {
+        this->parameterLoaded(PARAMID_PARAMSTRING, this->m_param_ParamString_valid);
       }
     }
-    this->parameterLoaded(PARAMID_PARAMSTRING, this->m_param_ParamString_valid);
-
-    _id = _baseId + PARAMID_PARAMENUM;
-    _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
     {
-      Os::ScopeLock _lock(this->m_paramLock);
-      if (_dbValid == Fw::ParamValid::VALID) {
-        this->m_param_ParamEnum_valid = Fw::ParamValid::VALID;
-        _stat = _paramBuffer.deserializeTo(this->m_ParamEnum);
-        if (_stat != Fw::FW_SERIALIZE_OK) {
-          this->m_param_ParamEnum_valid = Fw::ParamValid::INVALID;
+
+      _id = _baseId + PARAMID_PARAMENUM;
+      _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
+      E _prevVal{};
+      Fw::ParamValid _prevValid{};
+      bool _changed = false;
+      {
+        Os::ScopeLock _lock(this->m_paramLock);
+        _prevVal = this->m_ParamEnum;
+        _prevValid = this->m_param_ParamEnum_valid;
+        if (_dbValid == Fw::ParamValid::VALID) {
+          this->m_param_ParamEnum_valid = Fw::ParamValid::VALID;
+          _stat = _paramBuffer.deserializeTo(this->m_ParamEnum);
+          if (_stat != Fw::FW_SERIALIZE_OK) {
+            this->m_param_ParamEnum_valid = Fw::ParamValid::INVALID;
+          }
         }
+        _changed =
+          (_prevValid == Fw::ParamValid::UNINIT) ||
+          (this->m_param_ParamEnum_valid != _prevValid) ||
+          (this->m_ParamEnum != _prevVal);
+      }
+      if (_changed) {
+        this->parameterLoaded(PARAMID_PARAMENUM, this->m_param_ParamEnum_valid);
       }
     }
-    this->parameterLoaded(PARAMID_PARAMENUM, this->m_param_ParamEnum_valid);
-
-    _id = _baseId + PARAMID_PARAMARRAY;
-    _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
     {
-      Os::ScopeLock _lock(this->m_paramLock);
-      if (_dbValid == Fw::ParamValid::VALID) {
-        this->m_param_ParamArray_valid = Fw::ParamValid::VALID;
-        _stat = _paramBuffer.deserializeTo(this->m_ParamArray);
-        if (_stat != Fw::FW_SERIALIZE_OK) {
-          this->m_param_ParamArray_valid = Fw::ParamValid::INVALID;
+
+      _id = _baseId + PARAMID_PARAMARRAY;
+      _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
+      A _prevVal{};
+      Fw::ParamValid _prevValid{};
+      bool _changed = false;
+      {
+        Os::ScopeLock _lock(this->m_paramLock);
+        _prevVal = this->m_ParamArray;
+        _prevValid = this->m_param_ParamArray_valid;
+        if (_dbValid == Fw::ParamValid::VALID) {
+          this->m_param_ParamArray_valid = Fw::ParamValid::VALID;
+          _stat = _paramBuffer.deserializeTo(this->m_ParamArray);
+          if (_stat != Fw::FW_SERIALIZE_OK) {
+            this->m_param_ParamArray_valid = Fw::ParamValid::INVALID;
+          }
         }
+        if (this->m_param_ParamArray_valid == Fw::ParamValid::UNINIT) {
+          this->m_ParamArray = A({1, 2, 3});
+          this->m_param_ParamArray_valid = Fw::ParamValid::DEFAULT;
+        }
+        _changed =
+          (_prevValid == Fw::ParamValid::UNINIT) ||
+          (this->m_param_ParamArray_valid != _prevValid) ||
+          (this->m_ParamArray != _prevVal);
       }
-      if (this->m_param_ParamArray_valid == Fw::ParamValid::UNINIT) {
-        this->m_ParamArray = A({1, 2, 3});
-        this->m_param_ParamArray_valid = Fw::ParamValid::DEFAULT;
+      if (_changed) {
+        this->parameterLoaded(PARAMID_PARAMARRAY, this->m_param_ParamArray_valid);
       }
     }
-    this->parameterLoaded(PARAMID_PARAMARRAY, this->m_param_ParamArray_valid);
-
-    _id = _baseId + PARAMID_PARAMSTRUCT;
-    _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
     {
-      Os::ScopeLock _lock(this->m_paramLock);
-      if (_dbValid == Fw::ParamValid::VALID) {
-        this->m_param_ParamStruct_valid = Fw::ParamValid::VALID;
-        _stat = _paramBuffer.deserializeTo(this->m_ParamStruct);
-        if (_stat != Fw::FW_SERIALIZE_OK) {
-          this->m_param_ParamStruct_valid = Fw::ParamValid::INVALID;
+
+      _id = _baseId + PARAMID_PARAMSTRUCT;
+      _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
+      S _prevVal{};
+      Fw::ParamValid _prevValid{};
+      bool _changed = false;
+      {
+        Os::ScopeLock _lock(this->m_paramLock);
+        _prevVal = this->m_ParamStruct;
+        _prevValid = this->m_param_ParamStruct_valid;
+        if (_dbValid == Fw::ParamValid::VALID) {
+          this->m_param_ParamStruct_valid = Fw::ParamValid::VALID;
+          _stat = _paramBuffer.deserializeTo(this->m_ParamStruct);
+          if (_stat != Fw::FW_SERIALIZE_OK) {
+            this->m_param_ParamStruct_valid = Fw::ParamValid::INVALID;
+          }
         }
+        _changed =
+          (_prevValid == Fw::ParamValid::UNINIT) ||
+          (this->m_param_ParamStruct_valid != _prevValid) ||
+          (this->m_ParamStruct != _prevVal);
+      }
+      if (_changed) {
+        this->parameterLoaded(PARAMID_PARAMSTRUCT, this->m_param_ParamStruct_valid);
       }
     }
-    this->parameterLoaded(PARAMID_PARAMSTRUCT, this->m_param_ParamStruct_valid);
 
     _id = _baseId + PARAMID_PARAMI32EXT;
     _dbValid = this->prmGetOut_out(0, _id, _paramBuffer);
