@@ -330,6 +330,8 @@ abstract class ComponentCppWriterUtils(
 
   val hasExternalParameters: Boolean = component.paramMap.values.exists(_.isExternal)
 
+  val hasNonExternalParameters: Boolean = component.paramMap.values.exists(!_.isExternal)
+
   val hasDataProducts: Boolean = component.hasDataProducts
 
   val hasContainers: Boolean = containersByName != Nil
