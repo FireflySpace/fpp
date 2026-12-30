@@ -144,6 +144,10 @@ case class ComponentCppWriter (
   }
 
   private def getCppIncludes: CppDoc.Member = {
+    val systemHeaders =
+      (guardedList (hasNonExternalParameters) (
+        List("utility")
+      )).map(CppWriter.systemHeaderString).sortBy(_.toLowerCase()).map(line)
     val userHeaders = List.concat(
       guardedList (hasParameters) (List("Fw/Prm/ParamValid.hpp")),
       List(
@@ -162,7 +166,13 @@ case class ComponentCppWriter (
         )
       case s => lines(s)
     })
-    linesMember(Line.blank :: userHeaders, CppDoc.Lines.Cpp)
+    linesMember(
+      List.concat(
+        addBlankPrefix(systemHeaders),
+        addBlankPrefix(userHeaders)
+      ),
+      CppDoc.Lines.Cpp
+    )
   }
 
   private def getStaticAssertion: List[CppDoc.Member] = {

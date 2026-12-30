@@ -696,7 +696,7 @@ case class ComponentParameters (
       ),
       withParamLock(
         lines(
-          s"""|this->$varName = _localVal;
+          s"""|this->$varName = std::move(_localVal);
               |this->$validityFlagName = Fw::ParamValid::VALID;"""
         )
       ),

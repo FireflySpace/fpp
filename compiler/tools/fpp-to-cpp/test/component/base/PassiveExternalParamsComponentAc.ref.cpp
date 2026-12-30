@@ -2527,7 +2527,7 @@ void PassiveExternalParamsComponentBase ::
 void PassiveExternalParamsComponentBase ::
   tlmWrite_ParamI32Ext(
       I32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2549,7 +2549,7 @@ void PassiveExternalParamsComponentBase ::
 void PassiveExternalParamsComponentBase ::
   tlmWrite_ParamF64Ext(
       F64 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2571,7 +2571,7 @@ void PassiveExternalParamsComponentBase ::
 void PassiveExternalParamsComponentBase ::
   tlmWrite_ParamStringExt(
       const Fw::StringBase& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2596,7 +2596,7 @@ void PassiveExternalParamsComponentBase ::
 void PassiveExternalParamsComponentBase ::
   tlmWrite_ParamEnumExt(
       const E& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2618,7 +2618,7 @@ void PassiveExternalParamsComponentBase ::
 void PassiveExternalParamsComponentBase ::
   tlmWrite_ParamArrayExt(
       const A& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2640,7 +2640,7 @@ void PassiveExternalParamsComponentBase ::
 void PassiveExternalParamsComponentBase ::
   tlmWrite_ParamStructExt(
       const S& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {

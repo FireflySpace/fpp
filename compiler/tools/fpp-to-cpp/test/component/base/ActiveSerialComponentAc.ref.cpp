@@ -4,6 +4,8 @@
 // \brief  cpp file for ActiveSerial component base class
 // ======================================================================
 
+#include <utility>
+
 #include "ActiveSerialComponentAc.hpp"
 #include "Fw/Prm/ParamValid.hpp"
 #include "Fw/Types/Assert.hpp"
@@ -6791,7 +6793,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelU32Format(
       U32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6813,7 +6815,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelF32Format(
       F32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6835,7 +6837,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelStringFormat(
       const Fw::StringBase& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6860,7 +6862,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelEnum(
       const E& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6882,7 +6884,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelArrayFreq(
       const A& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6904,7 +6906,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelStructFreq(
       const S& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6926,7 +6928,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelU32Limits(
       U32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6948,7 +6950,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelF32Limits(
       F32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6970,7 +6972,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelF64(
       F64 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -6992,7 +6994,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelU32OnChange(
       U32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   )
 {
   // Check to see if it is the first time
@@ -7029,7 +7031,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelEnumOnChange(
       const E& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   )
 {
   // Check to see if it is the first time
@@ -7066,7 +7068,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ChannelBoolOnChange(
       bool arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   )
 {
   // Check to see if it is the first time
@@ -7103,7 +7105,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamU32(
       U32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7125,7 +7127,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamF64(
       F64 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7147,7 +7149,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamString(
       const Fw::StringBase& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7172,7 +7174,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamEnum(
       const E& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7194,7 +7196,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamArray(
       const A& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7216,7 +7218,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamStruct(
       const S& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7238,7 +7240,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamI32Ext(
       I32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7260,7 +7262,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamF64Ext(
       F64 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7282,7 +7284,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamStringExt(
       const Fw::StringBase& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7307,7 +7309,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamEnumExt(
       const E& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7329,7 +7331,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamArrayExt(
       const A& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -7351,7 +7353,7 @@ void ActiveSerialComponentBase ::
 void ActiveSerialComponentBase ::
   tlmWrite_ParamStructExt(
       const S& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -9503,7 +9505,7 @@ Fw::CmdResponse ActiveSerialComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamU32 = _localVal;
+    this->m_ParamU32 = std::move(_localVal);
     this->m_param_ParamU32_valid = Fw::ParamValid::VALID;
   }
 
@@ -9525,7 +9527,7 @@ Fw::CmdResponse ActiveSerialComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamF64 = _localVal;
+    this->m_ParamF64 = std::move(_localVal);
     this->m_param_ParamF64_valid = Fw::ParamValid::VALID;
   }
 
@@ -9547,7 +9549,7 @@ Fw::CmdResponse ActiveSerialComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamString = _localVal;
+    this->m_ParamString = std::move(_localVal);
     this->m_param_ParamString_valid = Fw::ParamValid::VALID;
   }
 
@@ -9569,7 +9571,7 @@ Fw::CmdResponse ActiveSerialComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamEnum = _localVal;
+    this->m_ParamEnum = std::move(_localVal);
     this->m_param_ParamEnum_valid = Fw::ParamValid::VALID;
   }
 
@@ -9591,7 +9593,7 @@ Fw::CmdResponse ActiveSerialComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamArray = _localVal;
+    this->m_ParamArray = std::move(_localVal);
     this->m_param_ParamArray_valid = Fw::ParamValid::VALID;
   }
 
@@ -9613,7 +9615,7 @@ Fw::CmdResponse ActiveSerialComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamStruct = _localVal;
+    this->m_ParamStruct = std::move(_localVal);
     this->m_param_ParamStruct_valid = Fw::ParamValid::VALID;
   }
 

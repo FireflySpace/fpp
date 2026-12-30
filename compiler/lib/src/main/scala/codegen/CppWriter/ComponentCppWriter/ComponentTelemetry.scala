@@ -234,7 +234,7 @@ case class ComponentTelemetry(
           Some("The telemetry value")
         ),
         CppDoc.Function.Param(
-          CppDoc.Type("Fw::Time"),
+          CppDoc.Type("const Fw::Time&"),
           "_tlmTime",
           Some("Timestamp. Default: unspecified, request from getTime port"),
           Some("Fw::Time()")
