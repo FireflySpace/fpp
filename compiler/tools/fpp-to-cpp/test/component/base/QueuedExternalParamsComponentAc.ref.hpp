@@ -1568,7 +1568,7 @@ class QueuedExternalParamsComponentBase :
     //! Second line of annotation
     void tlmWrite_ParamI32Ext(
         I32 arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamF64Ext
@@ -1576,7 +1576,7 @@ class QueuedExternalParamsComponentBase :
     //! An externally stored parameter with F64 data
     void tlmWrite_ParamF64Ext(
         F64 arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamStringExt
@@ -1584,7 +1584,7 @@ class QueuedExternalParamsComponentBase :
     //! An externally stored parameter with string data and default value
     void tlmWrite_ParamStringExt(
         const Fw::StringBase& arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamEnumExt
@@ -1592,7 +1592,7 @@ class QueuedExternalParamsComponentBase :
     //! An externally stored parameter with enum data
     void tlmWrite_ParamEnumExt(
         const E& arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamArrayExt
@@ -1600,7 +1600,7 @@ class QueuedExternalParamsComponentBase :
     //! An externally stored parameter with array data, default value, and save opcode
     void tlmWrite_ParamArrayExt(
         const A& arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamStructExt
@@ -1608,7 +1608,7 @@ class QueuedExternalParamsComponentBase :
     //! An externally stored parameter with struct data and set/save opcodes
     void tlmWrite_ParamStructExt(
         const S& arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
   protected:

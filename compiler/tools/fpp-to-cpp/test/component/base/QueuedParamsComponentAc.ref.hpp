@@ -1567,7 +1567,7 @@ class QueuedParamsComponentBase :
     //! Second line of annotation
     void tlmWrite_ParamU32(
         U32 arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamF64
@@ -1575,7 +1575,7 @@ class QueuedParamsComponentBase :
     //! A parameter with F64 data
     void tlmWrite_ParamF64(
         F64 arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamString
@@ -1583,7 +1583,7 @@ class QueuedParamsComponentBase :
     //! A parameter with string data and default value
     void tlmWrite_ParamString(
         const Fw::StringBase& arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamEnum
@@ -1591,7 +1591,7 @@ class QueuedParamsComponentBase :
     //! A parameter with enum data
     void tlmWrite_ParamEnum(
         const E& arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamArray
@@ -1599,7 +1599,7 @@ class QueuedParamsComponentBase :
     //! A parameter with array data, default value, and save opcode
     void tlmWrite_ParamArray(
         const A& arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
     //! Write telemetry channel ParamStruct
@@ -1607,7 +1607,7 @@ class QueuedParamsComponentBase :
     //! A parameter with struct data and set/save opcodes
     void tlmWrite_ParamStruct(
         const S& arg, //!< The telemetry value
-        Fw::Time _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
+        const Fw::Time& _tlmTime = Fw::Time() //!< Timestamp. Default: unspecified, request from getTime port
     ) const;
 
   protected:

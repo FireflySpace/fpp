@@ -2149,7 +2149,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelU32Format(
       U32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2171,7 +2171,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelF32Format(
       F32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2193,7 +2193,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelStringFormat(
       const Fw::StringBase& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2218,7 +2218,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelEnum(
       const E& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2240,7 +2240,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelArrayFreq(
       const A& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2262,7 +2262,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelStructFreq(
       const S& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2284,7 +2284,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelU32Limits(
       U32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2306,7 +2306,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelF32Limits(
       F32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2328,7 +2328,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelF64(
       F64 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2350,7 +2350,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelU32OnChange(
       U32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   )
 {
   // Check to see if it is the first time
@@ -2387,7 +2387,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelEnumOnChange(
       const E& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   )
 {
   // Check to see if it is the first time
@@ -2424,7 +2424,7 @@ void PassiveTelemetryComponentBase ::
 void PassiveTelemetryComponentBase ::
   tlmWrite_ChannelBoolOnChange(
       bool arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   )
 {
   // Check to see if it is the first time

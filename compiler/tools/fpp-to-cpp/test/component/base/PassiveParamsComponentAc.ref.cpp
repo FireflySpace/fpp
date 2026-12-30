@@ -4,6 +4,8 @@
 // \brief  cpp file for PassiveParams component base class
 // ======================================================================
 
+#include <utility>
+
 #include "Fw/Prm/ParamValid.hpp"
 #include "Fw/Types/Assert.hpp"
 #include "Fw/Types/ExternalString.hpp"
@@ -2543,7 +2545,7 @@ void PassiveParamsComponentBase ::
 void PassiveParamsComponentBase ::
   tlmWrite_ParamU32(
       U32 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2565,7 +2567,7 @@ void PassiveParamsComponentBase ::
 void PassiveParamsComponentBase ::
   tlmWrite_ParamF64(
       F64 arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2587,7 +2589,7 @@ void PassiveParamsComponentBase ::
 void PassiveParamsComponentBase ::
   tlmWrite_ParamString(
       const Fw::StringBase& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2612,7 +2614,7 @@ void PassiveParamsComponentBase ::
 void PassiveParamsComponentBase ::
   tlmWrite_ParamEnum(
       const E& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2634,7 +2636,7 @@ void PassiveParamsComponentBase ::
 void PassiveParamsComponentBase ::
   tlmWrite_ParamArray(
       const A& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -2656,7 +2658,7 @@ void PassiveParamsComponentBase ::
 void PassiveParamsComponentBase ::
   tlmWrite_ParamStruct(
       const S& arg,
-      Fw::Time _tlmTime
+      const Fw::Time& _tlmTime
   ) const
 {
   if (this->isConnected_tlmOut_OutputPort(0)) {
@@ -3335,7 +3337,7 @@ Fw::CmdResponse PassiveParamsComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamU32 = _localVal;
+    this->m_ParamU32 = std::move(_localVal);
     this->m_param_ParamU32_valid = Fw::ParamValid::VALID;
   }
 
@@ -3357,7 +3359,7 @@ Fw::CmdResponse PassiveParamsComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamF64 = _localVal;
+    this->m_ParamF64 = std::move(_localVal);
     this->m_param_ParamF64_valid = Fw::ParamValid::VALID;
   }
 
@@ -3379,7 +3381,7 @@ Fw::CmdResponse PassiveParamsComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamString = _localVal;
+    this->m_ParamString = std::move(_localVal);
     this->m_param_ParamString_valid = Fw::ParamValid::VALID;
   }
 
@@ -3401,7 +3403,7 @@ Fw::CmdResponse PassiveParamsComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamEnum = _localVal;
+    this->m_ParamEnum = std::move(_localVal);
     this->m_param_ParamEnum_valid = Fw::ParamValid::VALID;
   }
 
@@ -3423,7 +3425,7 @@ Fw::CmdResponse PassiveParamsComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamArray = _localVal;
+    this->m_ParamArray = std::move(_localVal);
     this->m_param_ParamArray_valid = Fw::ParamValid::VALID;
   }
 
@@ -3445,7 +3447,7 @@ Fw::CmdResponse PassiveParamsComponentBase ::
   // Assign value only if successfully deserialized
   {
     Os::ScopeLock _lock(this->m_paramLock);
-    this->m_ParamStruct = _localVal;
+    this->m_ParamStruct = std::move(_localVal);
     this->m_param_ParamStruct_valid = Fw::ParamValid::VALID;
   }
 
