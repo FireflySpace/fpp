@@ -1774,21 +1774,6 @@ class ActiveSyncProductsComponentBase :
     //! \\return The current time
     Fw::Time getTime() const;
 
-  protected:
-
-    // ----------------------------------------------------------------------
-    // Mutex operations for guarded ports
-    //
-    // You can override these operations to provide more sophisticated
-    // synchronization
-    // ----------------------------------------------------------------------
-
-    //! Lock the guarded mutex
-    virtual void lock();
-
-    //! Unlock the guarded mutex
-    virtual void unLock();
-
   private:
 
     // ----------------------------------------------------------------------
@@ -2233,14 +2218,16 @@ class ActiveSyncProductsComponentBase :
 
 #endif
 
-  private:
-
     // ----------------------------------------------------------------------
     // Mutexes
     // ----------------------------------------------------------------------
 
+  protected:
+
     //! Mutex for guarded ports
     Os::Mutex m_guardedPortMutex;
+
+  private:
 
 };
 

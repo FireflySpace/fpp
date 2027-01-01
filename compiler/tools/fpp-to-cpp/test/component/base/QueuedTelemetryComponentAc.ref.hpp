@@ -1613,21 +1613,6 @@ class QueuedTelemetryComponentBase :
   protected:
 
     // ----------------------------------------------------------------------
-    // Mutex operations for guarded ports
-    //
-    // You can override these operations to provide more sophisticated
-    // synchronization
-    // ----------------------------------------------------------------------
-
-    //! Lock the guarded mutex
-    virtual void lock();
-
-    //! Unlock the guarded mutex
-    virtual void unLock();
-
-  protected:
-
-    // ----------------------------------------------------------------------
     // Message dispatch functions
     // ----------------------------------------------------------------------
 
@@ -2064,14 +2049,16 @@ class QueuedTelemetryComponentBase :
     //! Records the last emitted value for channel ChannelBoolOnChange
     bool m_last_ChannelBoolOnChange = {};
 
-  private:
-
     // ----------------------------------------------------------------------
     // Mutexes
     // ----------------------------------------------------------------------
 
+  protected:
+
     //! Mutex for guarded ports
     Os::Mutex m_guardedPortMutex;
+
+  private:
 
 };
 

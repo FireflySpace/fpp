@@ -1948,14 +1948,13 @@ void PassiveParamsComponentBase ::
     static_cast<FwAssertArgType>(portNum)
   );
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  this->noArgsGuarded_handler(portNum);
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    this->noArgsGuarded_handler(portNum);
+  }
 }
 
 U32 PassiveParamsComponentBase ::
@@ -1969,14 +1968,13 @@ U32 PassiveParamsComponentBase ::
 
   U32 retVal;
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  retVal = this->noArgsReturnGuarded_handler(portNum);
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    retVal = this->noArgsReturnGuarded_handler(portNum);
+  }
 
   return retVal;
 }
@@ -2046,23 +2044,22 @@ void PassiveParamsComponentBase ::
     static_cast<FwAssertArgType>(portNum)
   );
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  this->typedAliasGuarded_handler(
-    portNum,
-    u32,
-    f32,
-    b,
-    str2,
-    e,
-    a,
-    s
-  );
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    this->typedAliasGuarded_handler(
+      portNum,
+      u32,
+      f32,
+      b,
+      str2,
+      e,
+      a,
+      s
+    );
+  }
 }
 
 AliasPrim2 PassiveParamsComponentBase ::
@@ -2153,23 +2150,22 @@ void PassiveParamsComponentBase ::
     static_cast<FwAssertArgType>(portNum)
   );
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  this->typedGuarded_handler(
-    portNum,
-    u32,
-    f32,
-    b,
-    str1,
-    e,
-    a,
-    s
-  );
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    this->typedGuarded_handler(
+      portNum,
+      u32,
+      f32,
+      b,
+      str1,
+      e,
+      a,
+      s
+    );
+  }
 }
 
 F32 PassiveParamsComponentBase ::
@@ -2192,23 +2188,22 @@ F32 PassiveParamsComponentBase ::
 
   F32 retVal;
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  retVal = this->typedReturnGuarded_handler(
-    portNum,
-    u32,
-    f32,
-    b,
-    str2,
-    e,
-    a,
-    s
-  );
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    retVal = this->typedReturnGuarded_handler(
+      portNum,
+      u32,
+      f32,
+      b,
+      str2,
+      e,
+      a,
+      s
+    );
+  }
 
   return retVal;
 }
@@ -2878,25 +2873,6 @@ Fw::Time PassiveParamsComponentBase ::
   else {
     return Fw::Time(TimeBase::TB_NONE, 0, 0);
   }
-}
-
-// ----------------------------------------------------------------------
-// Mutex operations for guarded ports
-//
-// You can override these operations to provide more sophisticated
-// synchronization
-// ----------------------------------------------------------------------
-
-void PassiveParamsComponentBase ::
-  lock()
-{
-  this->m_guardedPortMutex.lock();
-}
-
-void PassiveParamsComponentBase ::
-  unLock()
-{
-  this->m_guardedPortMutex.unLock();
 }
 
 // ----------------------------------------------------------------------

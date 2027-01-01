@@ -244,18 +244,15 @@ case class ComponentInputPorts(
           params.map(_._1)
         )
     lazy val guardedHandlerCall =
-      List.concat(
-        lines(
-          """|// Lock guard mutex before calling
-             |this->lock();
-             |"""
-        ),
-        Line.blank :: handlerCall,
-        lines(
-          """|
-             |// Unlock guard mutex
-             |this->unLock();
-             |"""
+      // ScopeLock releases the guard mutex at end of block, before returning retVal
+      wrapInBlock(
+        List.concat(
+          lines(
+            """|// Lock guard mutex before calling
+               |Os::ScopeLock scopedLock(this->m_guardedPortMutex);
+               |"""
+          ),
+          Line.blank :: handlerCall
         )
       )
     functionClassMember(

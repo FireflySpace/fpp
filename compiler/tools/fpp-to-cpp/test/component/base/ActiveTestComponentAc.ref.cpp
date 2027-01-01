@@ -3445,14 +3445,13 @@ namespace M {
       static_cast<FwAssertArgType>(portNum)
     );
 
-    // Lock guard mutex before calling
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    // Call handler function
-    this->noArgsGuarded_handler(portNum);
-
-    // Unlock guard mutex
-    this->unLock();
+      // Call handler function
+      this->noArgsGuarded_handler(portNum);
+    }
   }
 
   U32 ActiveTestComponentBase ::
@@ -3466,14 +3465,13 @@ namespace M {
 
     U32 retVal;
 
-    // Lock guard mutex before calling
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    // Call handler function
-    retVal = this->noArgsReturnGuarded_handler(portNum);
-
-    // Unlock guard mutex
-    this->unLock();
+      // Call handler function
+      retVal = this->noArgsReturnGuarded_handler(portNum);
+    }
 
     return retVal;
   }
@@ -3543,23 +3541,22 @@ namespace M {
       static_cast<FwAssertArgType>(portNum)
     );
 
-    // Lock guard mutex before calling
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    // Call handler function
-    this->typedAliasGuarded_handler(
-      portNum,
-      u32,
-      f32,
-      b,
-      str2,
-      e,
-      a,
-      s
-    );
-
-    // Unlock guard mutex
-    this->unLock();
+      // Call handler function
+      this->typedAliasGuarded_handler(
+        portNum,
+        u32,
+        f32,
+        b,
+        str2,
+        e,
+        a,
+        s
+      );
+    }
   }
 
   AliasPrim2 ActiveTestComponentBase ::
@@ -4083,23 +4080,22 @@ namespace M {
       static_cast<FwAssertArgType>(portNum)
     );
 
-    // Lock guard mutex before calling
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    // Call handler function
-    this->typedGuarded_handler(
-      portNum,
-      u32,
-      f32,
-      b,
-      str1,
-      e,
-      a,
-      s
-    );
-
-    // Unlock guard mutex
-    this->unLock();
+      // Call handler function
+      this->typedGuarded_handler(
+        portNum,
+        u32,
+        f32,
+        b,
+        str1,
+        e,
+        a,
+        s
+      );
+    }
   }
 
   F32 ActiveTestComponentBase ::
@@ -4122,23 +4118,22 @@ namespace M {
 
     F32 retVal;
 
-    // Lock guard mutex before calling
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    // Call handler function
-    retVal = this->typedReturnGuarded_handler(
-      portNum,
-      u32,
-      f32,
-      b,
-      str2,
-      e,
-      a,
-      s
-    );
-
-    // Unlock guard mutex
-    this->unLock();
+      // Call handler function
+      retVal = this->typedReturnGuarded_handler(
+        portNum,
+        u32,
+        f32,
+        b,
+        str2,
+        e,
+        a,
+        s
+      );
+    }
 
     return retVal;
   }
@@ -5139,11 +5134,12 @@ namespace M {
     }
 #endif
 
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    this->CMD_GUARDED_cmdHandler(opCode, cmdSeq);
-
-    this->unLock();
+      this->CMD_GUARDED_cmdHandler(opCode, cmdSeq);
+    }
   }
 
   void ActiveTestComponentBase ::
@@ -5217,16 +5213,17 @@ namespace M {
     }
 #endif
 
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    this->CMD_GUARDED_PRIMITIVE_cmdHandler(
-      opCode, cmdSeq,
-      u32,
-      f32,
-      b
-    );
-
-    this->unLock();
+      this->CMD_GUARDED_PRIMITIVE_cmdHandler(
+        opCode, cmdSeq,
+        u32,
+        f32,
+        b
+      );
+    }
   }
 
   void ActiveTestComponentBase ::
@@ -5286,15 +5283,16 @@ namespace M {
     }
 #endif
 
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    this->CMD_GUARDED_STRING_cmdHandler(
-      opCode, cmdSeq,
-      str1,
-      str2
-    );
-
-    this->unLock();
+      this->CMD_GUARDED_STRING_cmdHandler(
+        opCode, cmdSeq,
+        str1,
+        str2
+      );
+    }
   }
 
   void ActiveTestComponentBase ::
@@ -5340,14 +5338,15 @@ namespace M {
     }
 #endif
 
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    this->CMD_GUARDED_ENUM_cmdHandler(
-      opCode, cmdSeq,
-      e
-    );
-
-    this->unLock();
+      this->CMD_GUARDED_ENUM_cmdHandler(
+        opCode, cmdSeq,
+        e
+      );
+    }
   }
 
   void ActiveTestComponentBase ::
@@ -5393,14 +5392,15 @@ namespace M {
     }
 #endif
 
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    this->CMD_GUARDED_ARRAY_cmdHandler(
-      opCode, cmdSeq,
-      a
-    );
-
-    this->unLock();
+      this->CMD_GUARDED_ARRAY_cmdHandler(
+        opCode, cmdSeq,
+        a
+      );
+    }
   }
 
   void ActiveTestComponentBase ::
@@ -5446,14 +5446,15 @@ namespace M {
     }
 #endif
 
-    this->lock();
+    {
+      // Lock guard mutex before calling
+      Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-    this->CMD_GUARDED_STRUCT_cmdHandler(
-      opCode, cmdSeq,
-      s
-    );
-
-    this->unLock();
+      this->CMD_GUARDED_STRUCT_cmdHandler(
+        opCode, cmdSeq,
+        s
+      );
+    }
   }
 
   void ActiveTestComponentBase ::
@@ -7662,25 +7663,6 @@ namespace M {
     else {
       return Fw::Time(TimeBase::TB_NONE, 0, 0);
     }
-  }
-
-  // ----------------------------------------------------------------------
-  // Mutex operations for guarded ports
-  //
-  // You can override these operations to provide more sophisticated
-  // synchronization
-  // ----------------------------------------------------------------------
-
-  void ActiveTestComponentBase ::
-    lock()
-  {
-    this->m_guardedPortMutex.lock();
-  }
-
-  void ActiveTestComponentBase ::
-    unLock()
-  {
-    this->m_guardedPortMutex.unLock();
   }
 
   // ----------------------------------------------------------------------

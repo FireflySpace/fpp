@@ -181,6 +181,21 @@ case class ComponentCommands (
     val portName = cmdRespPort.get.getUnqualifiedName
     val isConnectedName = outputPortIsConnectedName(portName)
     val invoker = outputPortInvokerName(portName)
+    val handlerCall = writeFunctionCall(
+      s"this->$handlerName",
+      List("opCode, cmdSeq"),
+      cmdParamTypes.map(_._1)
+    )
+    // Guarded commands run the handler under a ScopeLock that releases at block end
+    val maybeGuardedHandlerCall =
+      if !cmdIsGuarded then handlerCall
+      else wrapInBlock(
+        lines(
+          """|// Lock guard mutex before calling
+             |Os::ScopeLock scopedLock(this->m_guardedPortMutex);
+             |"""
+        ) ++ (Line.blank :: handlerCall)
+      )
     intersperseBlankLines(
       List(
         guardedList (cmdHasParams) (
@@ -231,13 +246,7 @@ case class ComponentCommands (
               |#endif
               |"""
         ),
-        guardedList (cmdIsGuarded) (lines("this->lock();")),
-        writeFunctionCall(
-          s"this->$handlerName",
-          List("opCode, cmdSeq"),
-          cmdParamTypes.map(_._1)
-        ),
-        guardedList (cmdIsGuarded) (lines("this->unLock();"))
+        maybeGuardedHandlerCall
       )
     )
   }

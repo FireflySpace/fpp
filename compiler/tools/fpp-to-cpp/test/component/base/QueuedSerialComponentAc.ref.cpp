@@ -3293,14 +3293,13 @@ void QueuedSerialComponentBase ::
     static_cast<FwAssertArgType>(portNum)
   );
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  this->noArgsGuarded_handler(portNum);
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    this->noArgsGuarded_handler(portNum);
+  }
 }
 
 U32 QueuedSerialComponentBase ::
@@ -3314,14 +3313,13 @@ U32 QueuedSerialComponentBase ::
 
   U32 retVal;
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  retVal = this->noArgsReturnGuarded_handler(portNum);
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    retVal = this->noArgsReturnGuarded_handler(portNum);
+  }
 
   return retVal;
 }
@@ -3391,23 +3389,22 @@ void QueuedSerialComponentBase ::
     static_cast<FwAssertArgType>(portNum)
   );
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  this->typedAliasGuarded_handler(
-    portNum,
-    u32,
-    f32,
-    b,
-    str2,
-    e,
-    a,
-    s
-  );
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    this->typedAliasGuarded_handler(
+      portNum,
+      u32,
+      f32,
+      b,
+      str2,
+      e,
+      a,
+      s
+    );
+  }
 }
 
 AliasPrim2 QueuedSerialComponentBase ::
@@ -3931,23 +3928,22 @@ void QueuedSerialComponentBase ::
     static_cast<FwAssertArgType>(portNum)
   );
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  this->typedGuarded_handler(
-    portNum,
-    u32,
-    f32,
-    b,
-    str1,
-    e,
-    a,
-    s
-  );
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    this->typedGuarded_handler(
+      portNum,
+      u32,
+      f32,
+      b,
+      str1,
+      e,
+      a,
+      s
+    );
+  }
 }
 
 F32 QueuedSerialComponentBase ::
@@ -3970,23 +3966,22 @@ F32 QueuedSerialComponentBase ::
 
   F32 retVal;
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  retVal = this->typedReturnGuarded_handler(
-    portNum,
-    u32,
-    f32,
-    b,
-    str2,
-    e,
-    a,
-    s
-  );
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    retVal = this->typedReturnGuarded_handler(
+      portNum,
+      u32,
+      f32,
+      b,
+      str2,
+      e,
+      a,
+      s
+    );
+  }
 
   return retVal;
 }
@@ -4292,17 +4287,16 @@ void QueuedSerialComponentBase ::
     static_cast<FwAssertArgType>(portNum)
   );
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  this->serialGuarded_handler(
-    portNum,
-    buffer
-  );
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    this->serialGuarded_handler(
+      portNum,
+      buffer
+    );
+  }
 }
 
 void QueuedSerialComponentBase ::
@@ -5307,11 +5301,12 @@ void QueuedSerialComponentBase ::
   }
 #endif
 
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  this->CMD_GUARDED_cmdHandler(opCode, cmdSeq);
-
-  this->unLock();
+    this->CMD_GUARDED_cmdHandler(opCode, cmdSeq);
+  }
 }
 
 void QueuedSerialComponentBase ::
@@ -5385,16 +5380,17 @@ void QueuedSerialComponentBase ::
   }
 #endif
 
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  this->CMD_GUARDED_PRIMITIVE_cmdHandler(
-    opCode, cmdSeq,
-    u32,
-    f32,
-    b
-  );
-
-  this->unLock();
+    this->CMD_GUARDED_PRIMITIVE_cmdHandler(
+      opCode, cmdSeq,
+      u32,
+      f32,
+      b
+    );
+  }
 }
 
 void QueuedSerialComponentBase ::
@@ -5454,15 +5450,16 @@ void QueuedSerialComponentBase ::
   }
 #endif
 
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  this->CMD_GUARDED_STRING_cmdHandler(
-    opCode, cmdSeq,
-    str1,
-    str2
-  );
-
-  this->unLock();
+    this->CMD_GUARDED_STRING_cmdHandler(
+      opCode, cmdSeq,
+      str1,
+      str2
+    );
+  }
 }
 
 void QueuedSerialComponentBase ::
@@ -5508,14 +5505,15 @@ void QueuedSerialComponentBase ::
   }
 #endif
 
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  this->CMD_GUARDED_ENUM_cmdHandler(
-    opCode, cmdSeq,
-    e
-  );
-
-  this->unLock();
+    this->CMD_GUARDED_ENUM_cmdHandler(
+      opCode, cmdSeq,
+      e
+    );
+  }
 }
 
 void QueuedSerialComponentBase ::
@@ -5561,14 +5559,15 @@ void QueuedSerialComponentBase ::
   }
 #endif
 
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  this->CMD_GUARDED_ARRAY_cmdHandler(
-    opCode, cmdSeq,
-    a
-  );
-
-  this->unLock();
+    this->CMD_GUARDED_ARRAY_cmdHandler(
+      opCode, cmdSeq,
+      a
+    );
+  }
 }
 
 void QueuedSerialComponentBase ::
@@ -5614,14 +5613,15 @@ void QueuedSerialComponentBase ::
   }
 #endif
 
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  this->CMD_GUARDED_STRUCT_cmdHandler(
-    opCode, cmdSeq,
-    s
-  );
-
-  this->unLock();
+    this->CMD_GUARDED_STRUCT_cmdHandler(
+      opCode, cmdSeq,
+      s
+    );
+  }
 }
 
 void QueuedSerialComponentBase ::
@@ -7800,25 +7800,6 @@ Fw::Time QueuedSerialComponentBase ::
   else {
     return Fw::Time(TimeBase::TB_NONE, 0, 0);
   }
-}
-
-// ----------------------------------------------------------------------
-// Mutex operations for guarded ports
-//
-// You can override these operations to provide more sophisticated
-// synchronization
-// ----------------------------------------------------------------------
-
-void QueuedSerialComponentBase ::
-  lock()
-{
-  this->m_guardedPortMutex.lock();
-}
-
-void QueuedSerialComponentBase ::
-  unLock()
-{
-  this->m_guardedPortMutex.unLock();
 }
 
 // ----------------------------------------------------------------------

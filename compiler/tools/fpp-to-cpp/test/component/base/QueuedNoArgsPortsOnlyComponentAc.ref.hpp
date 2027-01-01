@@ -324,21 +324,6 @@ class QueuedNoArgsPortsOnlyComponentBase :
   protected:
 
     // ----------------------------------------------------------------------
-    // Mutex operations for guarded ports
-    //
-    // You can override these operations to provide more sophisticated
-    // synchronization
-    // ----------------------------------------------------------------------
-
-    //! Lock the guarded mutex
-    virtual void lock();
-
-    //! Unlock the guarded mutex
-    virtual void unLock();
-
-  protected:
-
-    // ----------------------------------------------------------------------
     // Message dispatch functions
     // ----------------------------------------------------------------------
 
@@ -422,14 +407,16 @@ class QueuedNoArgsPortsOnlyComponentBase :
 
 #endif
 
-  private:
-
     // ----------------------------------------------------------------------
     // Mutexes
     // ----------------------------------------------------------------------
 
+  protected:
+
     //! Mutex for guarded ports
     Os::Mutex m_guardedPortMutex;
+
+  private:
 
 };
 

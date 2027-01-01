@@ -1780,21 +1780,6 @@ class ActiveExternalParamsComponentBase :
     //! \\return The current time
     Fw::Time getTime() const;
 
-  protected:
-
-    // ----------------------------------------------------------------------
-    // Mutex operations for guarded ports
-    //
-    // You can override these operations to provide more sophisticated
-    // synchronization
-    // ----------------------------------------------------------------------
-
-    //! Lock the guarded mutex
-    virtual void lock();
-
-    //! Unlock the guarded mutex
-    virtual void unLock();
-
   private:
 
     // ----------------------------------------------------------------------
@@ -2340,14 +2325,16 @@ class ActiveExternalParamsComponentBase :
     //! Delegate to serialize/deserialize an externally stored parameter
     Fw::ParamExternalDelegate* paramDelegatePtr = nullptr;
 
-  private:
-
     // ----------------------------------------------------------------------
     // Mutexes
     // ----------------------------------------------------------------------
 
+  protected:
+
     //! Mutex for guarded ports
     Os::Mutex m_guardedPortMutex;
+
+  private:
 
     //! Mutex for locking parameters during sets and saves
     Os::Mutex m_paramLock;

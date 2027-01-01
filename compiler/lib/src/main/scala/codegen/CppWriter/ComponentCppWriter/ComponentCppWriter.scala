@@ -223,7 +223,6 @@ case class ComponentCppWriter (
       dpWriter.getProtectedDpFunctionMembers,
       dpWriter.getVirtualFunctionMembers,
       getTimeFunctionMember,
-      getMutexOperationMembers,
 
       // Protected/private function members
       getDispatchFunctionMember,
@@ -564,40 +563,6 @@ case class ComponentCppWriter (
           Some(s"Destroy $componentClassName object"),
           Nil,
           CppDoc.Class.Destructor.Virtual
-        )
-      )
-    )
-  }
-
-  private def getMutexOperationMembers: List[CppDoc.Class.Member] = {
-    if !(hasGuardedInputPorts || hasGuardedCommands) then Nil
-    else addAccessTagAndComment(
-      "protected",
-      """|Mutex operations for guarded ports
-         |
-         |You can override these operations to provide more sophisticated
-         |synchronization
-         |""",
-      List(
-        functionClassMember(
-          Some("Lock the guarded mutex"),
-          "lock",
-          Nil,
-          CppDoc.Type("void"),
-          lines(
-            "this->m_guardedPortMutex.lock();"
-          ),
-          CppDoc.Function.Virtual
-        ),
-        functionClassMember(
-          Some("Unlock the guarded mutex"),
-          "unLock",
-          Nil,
-          CppDoc.Type("void"),
-          lines(
-            "this->m_guardedPortMutex.unLock();"
-          ),
-          CppDoc.Function.Virtual
         )
       )
     )
@@ -988,17 +953,20 @@ case class ComponentCppWriter (
     else List(
       linesClassMember(
         List(
-          CppDocHppWriter.writeAccessTag("private"),
           CppDocWriter.writeBannerComment(
             "Mutexes"
           ),
           if !(hasGuardedInputPorts || hasGuardedCommands) then Nil
-          else lines(
-            """|
-               |//! Mutex for guarded ports
-               |Os::Mutex m_guardedPortMutex;
-               |"""
+          else List.concat(
+            CppDocHppWriter.writeAccessTag("protected"),
+            lines(
+              """|
+                 |//! Mutex for guarded ports
+                 |Os::Mutex m_guardedPortMutex;
+                 |"""
+            )
           ),
+          CppDocHppWriter.writeAccessTag("private"),
           if !hasParameters then Nil
           else lines(
             """|
