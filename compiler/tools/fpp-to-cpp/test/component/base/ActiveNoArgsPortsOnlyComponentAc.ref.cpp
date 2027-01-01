@@ -427,14 +427,13 @@ void ActiveNoArgsPortsOnlyComponentBase ::
     static_cast<FwAssertArgType>(portNum)
   );
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  this->noArgsGuarded_handler(portNum);
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    this->noArgsGuarded_handler(portNum);
+  }
 }
 
 U32 ActiveNoArgsPortsOnlyComponentBase ::
@@ -448,14 +447,13 @@ U32 ActiveNoArgsPortsOnlyComponentBase ::
 
   U32 retVal;
 
-  // Lock guard mutex before calling
-  this->lock();
+  {
+    // Lock guard mutex before calling
+    Os::ScopeLock scopedLock(this->m_guardedPortMutex);
 
-  // Call handler function
-  retVal = this->noArgsReturnGuarded_handler(portNum);
-
-  // Unlock guard mutex
-  this->unLock();
+    // Call handler function
+    retVal = this->noArgsReturnGuarded_handler(portNum);
+  }
 
   return retVal;
 }
@@ -528,25 +526,6 @@ U32 ActiveNoArgsPortsOnlyComponentBase ::
 }
 
 #endif
-
-// ----------------------------------------------------------------------
-// Mutex operations for guarded ports
-//
-// You can override these operations to provide more sophisticated
-// synchronization
-// ----------------------------------------------------------------------
-
-void ActiveNoArgsPortsOnlyComponentBase ::
-  lock()
-{
-  this->m_guardedPortMutex.lock();
-}
-
-void ActiveNoArgsPortsOnlyComponentBase ::
-  unLock()
-{
-  this->m_guardedPortMutex.unLock();
-}
 
 // ----------------------------------------------------------------------
 // Message dispatch functions

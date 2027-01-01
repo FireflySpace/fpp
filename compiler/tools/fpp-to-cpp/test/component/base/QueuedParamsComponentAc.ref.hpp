@@ -1771,21 +1771,6 @@ class QueuedParamsComponentBase :
   protected:
 
     // ----------------------------------------------------------------------
-    // Mutex operations for guarded ports
-    //
-    // You can override these operations to provide more sophisticated
-    // synchronization
-    // ----------------------------------------------------------------------
-
-    //! Lock the guarded mutex
-    virtual void lock();
-
-    //! Unlock the guarded mutex
-    virtual void unLock();
-
-  protected:
-
-    // ----------------------------------------------------------------------
     // Message dispatch functions
     // ----------------------------------------------------------------------
 
@@ -2365,14 +2350,16 @@ class QueuedParamsComponentBase :
     //! A parameter with struct data and set/save opcodes
     S m_ParamStruct;
 
-  private:
-
     // ----------------------------------------------------------------------
     // Mutexes
     // ----------------------------------------------------------------------
 
+  protected:
+
     //! Mutex for guarded ports
     Os::Mutex m_guardedPortMutex;
+
+  private:
 
     //! Mutex for locking parameters during sets and saves
     Os::Mutex m_paramLock;
